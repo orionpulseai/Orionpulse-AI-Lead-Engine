@@ -1,0 +1,1455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="OrionPulse AI Growth Engine v1">
+<title>OrionPulse — AI Growth Engine v1</title>
+
+<style>
+:root{
+  --bg:#05070b;
+  --panel:#0b1018;
+  --panel2:#0e1520;
+  --line:#1d2938;
+  --text:#f5f7fb;
+  --muted:#8794a8;
+  --blue:#1769ff;
+  --blue2:#72a1ff;
+  --green:#38d39f;
+  --amber:#f4c65a;
+  --red:#ff687b;
+  --r:18px;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(
+      circle at 78% -10%,
+      #1769ff30,
+      transparent 32%
+    ),
+    var(--bg);
+  color:var(--text);
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+button,
+input,
+select,
+textarea{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar{
+  position:fixed;
+  z-index:20;
+  left:0;
+  top:0;
+  bottom:0;
+  width:250px;
+  padding:18px 14px;
+  background:#070b11ee;
+  border-right:1px solid var(--line);
+  backdrop-filter:blur(20px);
+}
+
+.brand{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:6px 10px 25px;
+}
+
+.logo{
+  width:35px;
+  height:35px;
+  border-radius:11px;
+  background:
+    linear-gradient(
+      135deg,
+      #fff 0 14%,
+      #1769ff 15%
+    );
+  box-shadow:0 0 30px #1769ff55;
+}
+
+.brand b{
+  font-size:15px;
+}
+
+.brand small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:2px;
+}
+
+.nav{
+  display:grid;
+  gap:4px;
+}
+
+.nav button{
+  border:1px solid transparent;
+  background:transparent;
+  color:#99a6b8;
+  text-align:left;
+  padding:10px 11px;
+  border-radius:11px;
+  font-size:11px;
+}
+
+.nav button:hover,
+.nav button.active{
+  color:#fff;
+  background:#101824;
+  border-color:#1d2b3d;
+}
+
+.nav span{
+  display:inline-block;
+  width:23px;
+}
+
+.system{
+  position:absolute;
+  left:14px;
+  right:14px;
+  bottom:18px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#0a1119;
+  padding:12px;
+}
+
+.dot{
+  display:inline-block;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 10px var(--green);
+  margin-right:6px;
+}
+
+.system small{
+  color:var(--muted);
+  font-size:10px;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.main{
+  margin-left:250px;
+  padding:26px 30px 60px;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  align-items:flex-start;
+  margin-bottom:28px;
+}
+
+.eyebrow{
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  color:var(--blue2);
+}
+
+h1{
+  font-size:32px;
+  letter-spacing:-1.5px;
+  margin:5px 0;
+}
+
+.sub{
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.actions{
+  display:flex;
+  gap:8px;
+}
+
+.page{
+  display:none;
+}
+
+.page.active{
+  display:block;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn{
+  border:1px solid var(--line);
+  background:#0f1722;
+  color:#fff;
+  padding:10px 13px;
+  border-radius:10px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.btn:hover{
+  border-color:#3b5270;
+}
+
+.primary{
+  background:var(--blue);
+  border-color:var(--blue);
+  box-shadow:0 10px 25px #1769ff2e;
+}
+
+/* =========================
+   METRICS
+========================= */
+
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+  margin-bottom:16px;
+}
+
+.metric,
+.card{
+  background:#0b1018ed;
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  box-shadow:0 20px 60px #0006;
+}
+
+.metric{
+  padding:16px;
+}
+
+.metric small{
+  color:var(--muted);
+  font-size:9px;
+  font-weight:850;
+}
+
+.metric strong{
+  display:block;
+  font-size:26px;
+  margin-top:7px;
+  letter-spacing:-1px;
+}
+
+.metric em{
+  font-style:normal;
+  color:var(--green);
+  font-size:9px;
+}
+
+/* =========================
+   GRID
+========================= */
+
+.grid{
+  display:grid;
+  grid-template-columns:1.45fr .85fr;
+  gap:16px;
+}
+
+.card{
+  padding:18px;
+}
+
+.head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.head b{
+  font-size:14px;
+}
+
+.head small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:3px;
+}
+
+/* =========================
+   PIPELINE
+========================= */
+
+.pipeline{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:7px;
+}
+
+.stage{
+  border:1px solid var(--line);
+  background:#080d14;
+  border-radius:12px;
+  padding:11px;
+}
+
+.stage strong{
+  font-size:18px;
+}
+
+.stage small{
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  margin-top:3px;
+}
+
+.stage.hot{
+  border-color:#1769ff66;
+  background:#1769ff10;
+}
+
+/* =========================
+   ACTIVITY
+========================= */
+
+.activity{
+  display:grid;
+}
+
+.act{
+  display:flex;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid #17202b;
+}
+
+.act:last-child{
+  border:0;
+}
+
+.icon{
+  width:28px;
+  height:28px;
+  display:grid;
+  place-items:center;
+  border-radius:9px;
+  background:#111b29;
+  flex:none;
+}
+
+.act b{
+  font-size:11px;
+}
+
+.act p{
+  margin:3px 0;
+  color:var(--muted);
+  font-size:10px;
+}
+
+/* =========================
+   TOOLBAR
+========================= */
+
+.toolbar{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+
+.field{
+  border:1px solid var(--line);
+  background:#080d14;
+  color:#fff;
+  border-radius:10px;
+  padding:10px 11px;
+  outline:0;
+}
+
+.field:focus{
+  border-color:#3567ac;
+}
+
+.search{
+  flex:1;
+  min-width:220px;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table-wrap{
+  overflow:auto;
+}
+
+.table{
+  width:100%;
+  min-width:850px;
+  border-collapse:collapse;
+}
+
+.table th{
+  padding:11px;
+  text-align:left;
+  border-bottom:1px solid var(--line);
+  color:#758398;
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:.8px;
+}
+
+.table td{
+  padding:12px 11px;
+  border-bottom:1px solid #17202a;
+  font-size:11px;
+}
+
+.table tr:hover td{
+  background:#0e151e;
+}
+
+.biz{
+  font-weight:800;
+}
+
+.biz small{
+  display:block;
+  color:var(--muted);
+  font-weight:500;
+  margin-top:2px;
+}
+
+.score{
+  font-weight:900;
+}
+
+.good{
+  color:var(--green);
+}
+
+.blue{
+  color:var(--blue2);
+}
+
+.bad{
+  color:var(--red);
+}
+
+/* =========================
+   BADGES
+========================= */
+
+.badge{
+  display:inline-block;
+  padding:4px 8px;
+  border-radius:999px;
+  font-size:8px;
+  font-weight:900;
+  text-transform:uppercase;
+}
+
+.badge.hot{
+  background:#ff687b18;
+  color:#ff8795;
+}
+
+.badge.high{
+  background:#f4c65a18;
+  color:var(--amber);
+}
+
+.badge.medium{
+  background:#72a1ff18;
+  color:var(--blue2);
+}
+
+.badge.ok{
+  background:#38d39f18;
+  color:var(--green);
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty{
+  text-align:center;
+  color:var(--muted);
+  padding:45px 15px;
+}
+
+/* =========================
+   MODALS
+========================= */
+
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:60;
+  background:#000b;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.modal.show{
+  display:flex;
+}
+
+.modalbox{
+  width:min(780px,100%);
+  max-height:90vh;
+  overflow:auto;
+  background:#0d141d;
+  border:1px solid #2a394d;
+  border-radius:20px;
+  padding:21px;
+  box-shadow:0 35px 100px #000;
+}
+
+.modalhead{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.close{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:24px;
+}
+
+/* =========================
+   FIND PROSPECT FORM
+========================= */
+
+.filters{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+  margin:18px 0;
+}
+
+.filters label{
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  margin:0 0 4px;
+}
+
+.filters .field{
+  width:100%;
+}
+
+.steps{
+  display:grid;
+  gap:8px;
+  margin-bottom:15px;
+}
+
+.step{
+  display:flex;
+  gap:10px;
+  border:1px solid var(--line);
+  background:#090e15;
+  border-radius:12px;
+  padding:11px;
+}
+
+.num{
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#16243a;
+  color:var(--blue2);
+  font-size:10px;
+  font-weight:900;
+  flex:none;
+}
+
+.step b{
+  font-size:11px;
+}
+
+.step small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:3px;
+}
+
+/* =========================
+   DETAILS
+========================= */
+
+.detailgrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:11px;
+  margin-top:15px;
+}
+
+.finding{
+  border:1px solid var(--line);
+  background:#090e15;
+  border-radius:13px;
+  padding:13px;
+}
+
+.finding b{
+  font-size:10px;
+}
+
+.finding p{
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.6;
+  margin:5px 0 0;
+}
+
+.pitch{
+  margin-top:8px;
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  color:#dce3ed;
+  font-size:11px;
+  line-height:1.65;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+.mobile{
+  display:none;
+}
+
+.toast{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:100;
+  background:#121a25;
+  border:1px solid #2c3e57;
+  padding:12px 14px;
+  border-radius:11px;
+  font-size:11px;
+  opacity:0;
+  transform:translateY(8px);
+  transition:.2s;
+}
+
+.toast.show{
+  opacity:1;
+  transform:none;
+}
+
+@media(max-width:1050px){
+
+  .metrics{
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .pipeline{
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+@media(max-width:760px){
+
+  .sidebar{
+    transform:translateX(-100%);
+    transition:.25s;
+  }
+
+  .sidebar.open{
+    transform:none;
+  }
+
+  .main{
+    margin-left:0;
+    padding:18px;
+  }
+
+  .mobile{
+    display:inline-block;
+  }
+
+  .hide-mobile{
+    display:none;
+  }
+
+  .metrics{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .filters{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(max-width:480px){
+
+  .metrics,
+  .filters,
+  .pipeline,
+  .detailgrid{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<aside class="sidebar" id="sidebar">
+
+  <div class="brand">
+
+    <div class="logo"></div>
+
+    <div>
+      <b>OrionPulse</b>
+      <small>AI Growth Engine v1</small>
+    </div>
+
+  </div>
+
+  <nav class="nav">
+
+    <button class="active" data-page="overview">
+      <span>◈</span>
+      Overview
+    </button>
+
+    <button data-page="prospects">
+      <span>◎</span>
+      Prospects
+    </button>
+
+    <button data-page="audits">
+      <span>◌</span>
+      Website Audits
+    </button>
+
+    <button data-page="scoring">
+      <span>◇</span>
+      Lead Scoring
+    </button>
+
+    <button data-page="outreach">
+      <span>↗</span>
+      Outreach
+    </button>
+
+    <button data-page="meetings">
+      <span>◷</span>
+      Meetings
+    </button>
+
+    <button data-page="proposals">
+      <span>▱</span>
+      Proposals
+    </button>
+
+    <button data-page="crm">
+      <span>▦</span>
+      CRM
+    </button>
+
+    <button data-page="reports">
+      <span>⌁</span>
+      Reports
+    </button>
+
+  </nav>
+
+  <div class="system">
+
+    <span class="dot"></span>
+
+    <b style="font-size:10px">
+      Engine ready
+    </b>
+
+    <br>
+
+    <small>
+      Demo data · API-ready architecture
+    </small>
+
+  </div>
+
+</aside>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="main">
+
+<header class="top">
+
+  <div>
+
+    <div class="eyebrow">
+      Precision is the new luxury
+    </div>
+
+    <h1>
+      AI Growth Engine
+    </h1>
+
+    <p class="sub">
+      Prospect → Audit → Score → Personalize → Outreach → Close.
+    </p>
+
+  </div>
+
+  <div class="actions">
+
+    <button
+      class="btn mobile"
+      onclick="toggleSide()">
+      ☰
+    </button>
+
+    <button
+      class="btn hide-mobile"
+      onclick="openModal('workflow')">
+      View workflow
+    </button>
+
+    <button
+      class="btn primary"
+      onclick="openModal('find')">
+      ＋ Find Prospects
+    </button>
+
+  </div>
+
+</header>
+
+
+<!-- =========================
+     OVERVIEW
+========================= -->
+
+<section
+  class="page active"
+  id="page-overview">
+
+  <div class="metrics">
+
+    <div class="metric">
+      <small>DISCOVERED</small>
+      <strong>127</strong>
+      <em>↑ 18 this cycle</em>
+    </div>
+
+    <div class="metric">
+      <small>AUDITED</small>
+      <strong>94</strong>
+      <em>74% coverage</em>
+    </div>
+
+    <div class="metric">
+      <small>QUALIFIED</small>
+      <strong>31</strong>
+      <em>32.9% of audited</em>
+    </div>
+
+    <div class="metric">
+      <small>OUTREACH READY</small>
+      <strong>18</strong>
+      <em>High-intent prospects</em>
+    </div>
+
+    <div class="metric">
+      <small>PIPELINE VALUE</small>
+      <strong>₹4.8L</strong>
+      <em>Estimated opportunity</em>
+    </div>
+
+  </div>
+
+
+  <div class="grid">
+
+    <div class="card">
+
+      <div class="head">
+
+        <div>
+          <b>Growth pipeline</b>
+          <small>Current prospect movement</small>
+        </div>
+
+        <span class="badge ok">
+          LIVE DEMO
+        </span>
+
+      </div>
+
+
+      <div class="pipeline">
+
+        <div class="stage">
+          <strong>127</strong>
+          <small>Discovered</small>
+        </div>
+
+        <div class="stage">
+          <strong>94</strong>
+          <small>Audited</small>
+        </div>
+
+        <div class="stage hot">
+          <strong>31</strong>
+          <small>Qualified</small>
+        </div>
+
+        <div class="stage">
+          <strong>18</strong>
+          <small>Outreach</small>
+        </div>
+
+        <div class="stage">
+          <strong>7</strong>
+          <small>Meetings</small>
+        </div>
+
+        <div class="stage">
+          <strong>2</strong>
+          <small>Won</small>
+        </div>
+
+      </div>
+
+
+      <div
+        class="head"
+        style="margin-top:20px">
+
+        <b>
+          Highest-priority opportunities
+        </b>
+
+        <button
+          class="btn"
+          onclick="showPage('prospects')">
+          View all
+        </button>
+
+      </div>
+
+      <div id="priority"></div>
+
+    </div>
+
+
+    <div class="card">
+
+      <div class="head">
+
+        <div>
+
+          <b>
+            Agent activity
+          </b>
+
+          <small>
+            Latest engine events
+          </small>
+
+        </div>
+
+      </div>
+
+      <div
+        class="activity"
+        id="activity">
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     PROSPECTS
+========================= -->
+
+<section
+  class="page"
+  id="page-prospects">
+
+  <div class="card">
+
+    <div class="head">
+
+      <div>
+
+        <b>
+          Prospect command center
+        </b>
+
+        <small>
+          Every business is one shared prospect record.
+        </small>
+
+      </div>
+
+      <button
+        class="btn primary"
+        onclick="openModal('find')">
+        ＋ Find Prospects
+      </button>
+
+    </div>
+
+
+    <div class="toolbar">
+
+      <input
+        class="field search"
+        id="search"
+        placeholder="Search business, industry, location…"
+        oninput="renderProspects()">
+
+      <select
+        class="field"
+        id="pf"
+        onchange="renderProspects()">
+
+        <option value="all">
+          All priorities
+        </option>
+
+        <option>
+          hot
+        </option>
+
+        <option>
+          high
+        </option>
+
+        <option>
+          medium
+        </option>
+
+      </select>
+
+
+      <select
+        class="field"
+        id="sf"
+        onchange="renderProspects()">
+
+        <option value="all">
+          All stages
+        </option>
+
+        <option>
+          qualified
+        </option>
+
+        <option>
+          audited
+        </option>
+
+        <option>
+          discovered
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <div class="table-wrap">
+
+      <table class="table">
+
+        <thead>
+
+          <tr>
+
+            <th>
+              Business
+            </th>
+
+            <th>
+              Location
+            </th>
+
+            <th>
+              Audit
+            </th>
+
+            <th>
+              Lead score
+            </th>
+
+            <th>
+              Priority
+            </th>
+
+            <th>
+              Stage
+            </th>
+
+            <th>
+            </th>
+
+          </tr>
+
+        </thead>
+
+        <tbody id="prospectTable">
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     WEBSITE AUDITS
+========================= -->
+
+<section
+  class="page"
+  id="page-audits">
+
+  <div class="card">
+
+    <div class="head">
+
+      <div>
+
+        <b>
+          Website Audit Agent
+        </b>
+
+        <small>
+          Website, SEO, mobile and conversion health.
+        </small>
+
+      </div>
+
+      <button
+        class="btn primary"
+        onclick="toast('Audit queue started. Connect your live audit API for real scans.')">
+
+        Run pending audits
+
+      </button>
+
+    </div>
+
+
+    <div class="table-wrap">
+
+      <table class="table">
+
+        <thead>
+
+          <tr>
+
+            <th>
+              Business
+            </th>
+
+            <th>
+              Website
+            </th>
+
+            <th>
+              Overall
+            </th>
+
+            <th>
+              SEO
+            </th>
+
+            <th>
+              Mobile
+            </th>
+
+            <th>
+              Problems
+            </th>
+
+            <th>
+            </th>
+
+          </tr>
+
+        </thead>
+
+        <tbody id="auditTable">
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     LEAD SCORING
+========================= -->
+
+<section
+  class="page"
+  id="page-scoring">
+
+  <div class="card">
+
+    <div class="head">
+
+      <div>
+
+        <b>
+          Lead Scoring Agent
+        </b>
+
+        <small>
+          Rank fit, need and commercial opportunity.
+        </small>
+
+      </div>
+
+      <button
+        class="btn primary"
+        onclick="rescore()">
+
+        Re-score pipeline
+
+      </button>
+
+    </div>
+
+
+    <div class="table-wrap">
+
+      <table class="table">
+
+        <thead>
+
+          <tr>
+
+            <th>
+              Business
+            </th>
+
+            <th>
+              Fit
+            </th>
+
+            <th>
+              Need
+            </th>
+
+            <th>
+              Opportunity
+            </th>
+
+            <th>
+              Score
+            </th>
+
+            <th>
+              Recommendation
+            </th>
+
+          </tr>
+
+        </thead>
+
+        <tbody id="scoreTable">
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     OUTREACH
+========================= -->
+
+<section
+  class="page"
+  id="page-outreach">
+
+  <div class="card">
+
+    <div class="head">
+
+      <div>
+
+        <b>
+          Outreach workspace
+        </b>
+
+        <small>
+          Personalized messages waiting for human approval.
+        </small>
+
+      </div>
+
+      <span class="badge high">
+        APPROVAL REQUIRED
+      </span>
+
+    </div>
+
+
+    <div class="table-wrap">
+
+      <table class="table">
+
+        <thead>
+
+          <tr>
+
+            <th>
+              Business
+            </th>
+
+            <th>
+              Score
+            </th>
+
+            <th>
+              Personalized pitch
+            </th>
+
+            <th>
+              Status
+            </th>
+
+            <th>
+            </th>
+
+          </tr>
+
+        </thead>
+
+        <tbody id="outreachTable">
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     MEETINGS
+========================= -->
+
+<section
+  class="page"
+  id="page-meetings">
+
+  <div class="card">
+
+    <div class="head">
+
+      <div>
+
+        <b>
+          Meetings
+        </b>
+
+        <small>
+          Appointment pipeline.
+        </small>
+
+      </div>
+
+      <button
+        class="btn primary"
+        onclick="toast('Calendar integration hook is ready.')">
+
+        Connect calendar
+
+      </button>
+
+    </div>
+
+
+    <div class="empty">
+
+      No live calendar conn
